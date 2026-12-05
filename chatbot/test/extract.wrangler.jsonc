@@ -1,0 +1,1 @@
+{ "name": "extract-test", "main": "extract-worker.ts", "compatibility_date": "2026-11-01" }

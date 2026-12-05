@@ -32,6 +32,9 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          # Public URL of the chatbot Worker (repo Settings → Variables). Unset = widget hidden.
+          NEXT_PUBLIC_CHATBOT_API_URL: ${{ vars.CHATBOT_API_URL }}
 
       - name: Assemble deploy folder
         run: |

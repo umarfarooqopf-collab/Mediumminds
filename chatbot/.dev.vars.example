@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local `wrangler dev`. Never commit .dev.vars.
+ADMIN_TOKEN=local-dev-token-change-me
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8765

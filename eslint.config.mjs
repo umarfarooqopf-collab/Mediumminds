@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloudflare Worker for the website chatbot has its own tsconfig/tooling.
+    "chatbot/**",
   ]),
 ]);
 

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "../components/ThemeProvider";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import ChatWidget from "../components/chatbot/ChatWidget";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -37,6 +38,7 @@ export default function RootLayout({
           <Header />
           <main className="flex-grow pt-20">{children}</main>
           <Footer />
+          <ChatWidget />
         </ThemeProvider>
       </body>
     </html>

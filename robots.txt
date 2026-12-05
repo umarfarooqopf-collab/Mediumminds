@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /backend/
+Disallow: /uploads/
+
+Sitemap: https://mediumminds.com/sitemap.xml

@@ -1,0 +1,53 @@
+# Builds the static Next.js site on every push to main and publishes the
+# ready-to-serve files (out/ + backend/) to the `hostinger` branch.
+# Hostinger's Git deployment pulls that branch into public_html.
+#
+# Not published: backend/config.php (git-ignored, lives only on the server)
+# and backend/database.sql (schema should not be web-accessible).
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Assemble deploy folder
+        run: |
+          mkdir deploy
+          cp -r out/. deploy/
+          mkdir deploy/backend
+          cp backend/*.php deploy/backend/
+          rm -f deploy/backend/config.example.php
+
+      - name: Publish to hostinger branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: hostinger
+          publish_dir: ./deploy
+          keep_files: false
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "Deploy ${{ github.sha }}"

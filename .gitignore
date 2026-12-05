@@ -49,3 +49,7 @@ test-db.js
 # build/deploy bundles
 /ready_for_hostinger/
 *.zip
+
+# extracted deploy bundles (contain backend/config.php with credentials)
+/mediumminds_upload/
+/upload/

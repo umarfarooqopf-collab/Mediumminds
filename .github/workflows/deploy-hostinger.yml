@@ -1,6 +1,6 @@
-# Builds the static Next.js site on every push to main and publishes the
-# ready-to-serve files (out/ + backend/) to the `hostinger` branch.
-# Hostinger's Git deployment pulls that branch into public_html.
+# Builds the static Next.js site on every push to main, publishes the
+# ready-to-serve files (out/ + backend/) to the `hostinger` branch, and, when
+# FTP secrets are configured, uploads them straight to Hostinger's public_html.
 #
 # Not published: backend/config.php (git-ignored, lives only on the server)
 # and backend/database.sql (schema should not be web-accessible).
@@ -54,3 +54,23 @@ jobs:
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
           commit_message: "Deploy ${{ github.sha }}"
+
+      # Direct upload to Hostinger over FTPS. Runs only when the FTP secrets are set
+      # (repo Settings → Secrets and variables → Actions):
+      #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, and optionally FTP_SERVER_DIR (default "public_html/").
+      # The action only replaces files it uploaded itself, so files that exist only on the server
+      # (backend/config.php, uploads/resumes/) are never deleted.
+      - name: Upload to Hostinger (FTP)
+        if: env.FTP_SERVER != ''
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./deploy/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          timeout: 120000

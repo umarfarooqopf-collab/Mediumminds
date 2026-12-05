@@ -32,7 +32,8 @@
   "vars": {
     "SITE_URL": "https://mediumminds.com",
     "CONTACT_URL": "https://mediumminds.com/contact/",
-    "ALLOWED_ORIGINS": "https://mediumminds.com,https://www.mediumminds.com",
+    // localhost entries let `npm run dev` previews on this PC use the chatbot (rate limits still apply)
+    "ALLOWED_ORIGINS": "https://mediumminds.com,https://www.mediumminds.com,http://localhost:3000,http://127.0.0.1:3000",
     "CHAT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "EMBED_MODEL": "@cf/google/embeddinggemma-2",
     // Budget guards sized to stay inside the free 10,000 Neurons/day (~25 Neurons per answer).
